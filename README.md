@@ -1,72 +1,145 @@
-# 💘 Daemi Date Night Championship
+# Daemi Date Night Championship 💘
 
-Ett litet turneringsprogram där ni matar in restaurangförslag och röstar
-er fram till en vinnare i en visuell bracket – med knappar, färger och
-ett ritat turneringsträd.
+Ett turneringsprogram för när man inte kan bestämma sig.
 
-## Filer
+Vad ska vi äta? Vilken film ska vi se? Vad ska vi spela? Vad ska vi göra ikväll?
 
-Lägg dessa filer i **samma mapp**:
+Istället för att försöka komma överens direkt lägger man in alternativen i en turnering och låter dem mötas två och två tills en vinnare återstår.
 
-- `app.py` – programmet du kör (GUI)
-- `tournament_logic.py` – spellogiken som `app.py` använder
-- `restaurant_presets.py` – er egen redigerbara lista med snabbvalsrestauranger
-- `heart_icon.ico` – appens ikon (Windows titelrad/aktivitetsfält)
-- `heart_icon.png` – appens ikon (Mac/Linux)
-- `generate_icon.py` – valfritt, skapade ikonfilerna ovan. Behövs inte
-  för att köra appen, bara om du vill rita om ikonen.
+## Modes
 
-(README.md är bara denna instruktionsfil, den behövs inte för att köra.)
+Appen har fem olika turneringslägen:
 
-## Så kör du det
+- 🍽️ **Restauranger** – bestäm var ni ska äta
+- 📺 **TV-serier** – välj vilken serie ni ska börja eller fortsätta med
+- 🎬 **Filmer** – avgör kvällens film
+- 🎮 **Spel** – välj vad ni ska spela
+- 🌐 **Omni Mode** – turnera vad som helst: aktiviteter, utflykter eller andra idéer
 
-Du behöver Python 3 (har du redan om du kan köra `.py`-filer).
-`tkinter`, som GUI:t bygger på, ingår i standard-Python på Windows och
-Mac. På vissa Linux-distributioner behöver du installera det separat:
+Varje läge har en lista med snabbval, men det går också att lägga till helt egna alternativ.
+
+## Hur det fungerar
+
+1. Välj ett turneringsläge.
+2. Välj 2–4 spelare.
+3. Varje spelare lägger till sina alternativ.
+4. Alternativen slumpas in i turneringen.
+5. Två alternativ möts i taget.
+6. Välj vilket alternativ som går vidare.
+7. Fortsätt tills en vinnare återstår.
+
+Kan ni inte ens bestämma vinnaren av en match finns det en **Slumpa vinnare**-knapp.
+
+## Turneringen
+
+Appen bygger automatiskt ett utslagsträd baserat på hur många alternativ som har lagts till.
+
+Om antalet inte passar direkt i ett vanligt turneringsträd körs först en preliminär runda. Därefter fortsätter turneringen genom exempelvis kvartsfinal, semifinal och final.
+
+Bracketen uppdateras under tiden så att man kan följa hela turneringen fram till vinnaren.
+
+## Köra programmet
+
+Projektet är skrivet i Python och gränssnittet är byggt med Tkinter.
+
+Inga externa Python-paket behövs.
+
+Klona repot:
 
 ```bash
-# Bara om du får felet "No module named tkinter" (Linux):
-sudo apt install python3-tk
+git clone https://github.com/EmiliaMeta/Daemi-Datenight.git
+cd Daemi-Datenight
 ```
 
-Kör sedan i mappen där filerna ligger:
+Starta appen:
+
+```bash
+python app.py
+```
+
+eller på vissa system:
 
 ```bash
 python3 app.py
 ```
 
-(på Windows kan det heta `python app.py`)
+## Funktioner
 
-Ett fönster öppnas – inget mer krångel.
+- 5 olika turneringslägen
+- 2–4 spelare
+- Egna alternativ och färdiga snabbval
+- Slumpad turneringsordning
+- Visuellt turneringsträd
+- Automatiska preliminära rundor
+- Slumpa vinnaren av en match
+- Varje spelare har sin egen färg
+- Fullscreen-läge
+- Inga externa dependencies
 
-## Hur det funkar
+## Kontroller
 
-1. **Startskärm** – kryssa i restauranger från **snabbvalslistan** (klicka
-   bara i rutan) och/eller skriv egna: skriv namnet, tryck **Enter**
-   (eller klicka **+ Lägg till**). Ångrar ni er? Dubbelklicka på
-   restaurangen i listan (eller markera + tryck Delete) för att ta bort
-   den – kryssrutan bockas då automatiskt ur.
-   - Vill ni ändra vilka restauranger som finns i snabbvalslistan? Öppna
-     `restaurant_presets.py` i valfri textredigerare och ändra listan
-     `PRESET_RESTAURANTS`. Sparas automatiskt till nästa gång ni startar
-     appen.
-2. **Inledande runda** (visas bara om antalet restauranger inte är en
-   jämn tvåpotens, t.ex. 3, 5, 7, 10...) – de extra restaurangerna möts
-   parvis tills resten passar in i en snygg bracket (2, 4, 8, 16...).
-3. **Huvudbracket** – klicka på den restaurang som vinner varje match,
-   eller tryck 🎲 för att slumpa. Hela turneringsträdet ritas upp och
-   uppdateras efter varje match, och skalas automatiskt så att det får
-   plats i fönstret utan att man behöver scrolla (oavsett om ni är 4
-   eller 32 restauranger).
-4. **Vinnarskärm** – visar champion högst upp tillsammans med vägen dit,
-   och **hela turneringsträdet** med alla rundor och resultat kvar att
-   bläddra igenom, plus en knapp för att starta en ny turnering.
+| Kontroll | Funktion |
+|---|---|
+| `Enter` | Lägg till ett alternativ |
+| Dubbelklick | Ta bort ett alternativ |
+| `Delete` / `Backspace` | Ta bort markerat alternativ |
+| `F11` | Växla fullscreen |
+| `Esc` | Avsluta |
 
-## Helskärm
+## Projektstruktur
 
-Appen öppnas i **helskärmsläge** direkt. Tangenter:
+```text
+Daemi-Datenight/
+├── app.py
+├── tournament_logic.py
+├── presets.py
+├── heart_icon.ico
+├── heart_icon.png
+└── README.md
+```
 
-- **Esc** – avsluta helskärm
-- **F11** – växla helskärm av/på
+### `app.py`
 
-Smaklig måltid! 🍽️
+Programmets GUI.
+
+Här finns de olika skärmarna, spelarinput, matchväljaren och visualiseringen av turneringsträdet.
+
+### `tournament_logic.py`
+
+Själva turneringsmotorn.
+
+Den hanterar bland annat lottning, preliminära rundor, matcher, vinnare och turneringshistorik.
+
+Logiken är separerad från GUI:t så att turneringen kan köras oberoende av hur den visas.
+
+### `presets.py`
+
+Innehåller appens modes, snabbval, spelarprofiler, färger och styling.
+
+Det är också här nya modes kan läggas till eller de befintliga snabbvalen ändras.
+
+## Lägga till ett eget mode
+
+Nya turneringslägen läggs till i `MODES` i `presets.py`.
+
+Ett mode ser ungefär ut så här:
+
+```python
+{
+    "id": "example",
+    "label": "Example",
+    "emoji": "✨",
+    "item_word": "alternativ",
+    "presets": [
+        "Alternativ 1",
+        "Alternativ 2",
+        "Alternativ 3",
+    ],
+}
+```
+
+Starta om appen efter ändringen så dyker det nya läget upp i huvudmenyn.
+
+## Varför?
+
+För att *"vad ska vi göra ikväll?"* tydligen behöver ett slutspel.

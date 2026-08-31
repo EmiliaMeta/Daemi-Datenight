@@ -100,7 +100,7 @@ MODES = [
             "Somebody somewhere",
             "Lovecraft country",
             "Hell Girl",
-            "Forbidden fruits"
+            "Forbidden fruits",
             "Burn the Witch",
         ],
     },
